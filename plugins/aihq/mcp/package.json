@@ -1,0 +1,17 @@
+{
+  "name": "aihq-kb",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "AIHQ knowledge-base MCP server (bundled to dist/aihq-kb.mjs, zero runtime deps).",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node build.mjs && node test/smoke.mjs && node test/smoke-adopted.mjs"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.0",
+    "@types/node": "^22.0.0",
+    "esbuild": "^0.24.0",
+    "typescript": "^5.6.0"
+  }
+}

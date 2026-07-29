@@ -1,0 +1,8 @@
+{
+  "name": "fixture-polyglot",
+  "version": "0.0.0",
+  "private": true,
+  "dependencies": { "express": "^4.19.0", "react": "^18.3.0" },
+  "devDependencies": { "typescript": "^5.6.0" },
+  "scripts": { "build": "tsc --noEmit", "test": "echo \"(fixture: no real tests)\" && exit 0", "lint": "echo \"(fixture: no real lint)\" && exit 0" }
+}

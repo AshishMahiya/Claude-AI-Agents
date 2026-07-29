@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "frameworkVersion": "0.1.0",
+  "namespaces": ["index", "arch", "search", "cache", "git", "docs", "board", "metrics"],
+  "database": { "enabled": false },
+  "commands": { "build": "npm run build", "test": "npm test" },
+  "layers": { "backend": ["src/**"], "frontend": ["web/**"] },
+  "ignore": [],
+  "moduleRules": [{ "pattern": "^src/api/", "moduleFromSegment": 1 }, { "pattern": "^web/src/", "moduleFromSegment": 1 }],
+  "docs": { "roots": ["docs"] },
+  "board": { "commit": true }
+}

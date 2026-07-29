@@ -1,0 +1,20 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "claude-ai-agents",
+  "description": "AIHQ: a token-optimized, language-agnostic multi-agent software delivery framework for Claude Code.",
+  "owner": {
+    "name": "AshishMahiya"
+  },
+  "plugins": [
+    {
+      "name": "aihq",
+      "description": "Planner + specialist agents, a shared MCP knowledge base, and generated per-project checklists that keep token usage low while building and maintaining software in any language.",
+      "author": {
+        "name": "AshishMahiya"
+      },
+      "category": "development",
+      "source": "./plugins/aihq",
+      "homepage": "https://github.com/AshishMahiya/Claude-AI-Agents"
+    }
+  ]
+}

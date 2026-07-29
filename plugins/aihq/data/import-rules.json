@@ -1,0 +1,37 @@
+{
+  "_comment": "Per-extension regex rules extracting import/include targets. First capture group is the raw target string, resolved to a project file by suffix match. Adding a language is a data edit.",
+  "rules": {
+    ".ts": [
+      "^\\s*import\\s+.*?from\\s+['\"]([^'\"]+)['\"]",
+      "^\\s*import\\s+['\"]([^'\"]+)['\"]",
+      "require\\(\\s*['\"]([^'\"]+)['\"]\\s*\\)"
+    ],
+    ".tsx": [
+      "^\\s*import\\s+.*?from\\s+['\"]([^'\"]+)['\"]",
+      "require\\(\\s*['\"]([^'\"]+)['\"]\\s*\\)"
+    ],
+    ".js": [
+      "^\\s*import\\s+.*?from\\s+['\"]([^'\"]+)['\"]",
+      "require\\(\\s*['\"]([^'\"]+)['\"]\\s*\\)"
+    ],
+    ".jsx": ["^\\s*import\\s+.*?from\\s+['\"]([^'\"]+)['\"]"],
+    ".mjs": ["^\\s*import\\s+.*?from\\s+['\"]([^'\"]+)['\"]"],
+    ".py": [
+      "^\\s*from\\s+([\\w\\.]+)\\s+import",
+      "^\\s*import\\s+([\\w\\.]+)"
+    ],
+    ".cs": ["^\\s*using\\s+([\\w\\.]+)\\s*;"],
+    ".java": ["^\\s*import\\s+(?:static\\s+)?([\\w\\.]+)\\s*;"],
+    ".kt": ["^\\s*import\\s+([\\w\\.]+)"],
+    ".go": ["^\\s*\"([\\w\\./-]+)\"\\s*$"],
+    ".rs": ["^\\s*use\\s+([\\w:]+)"],
+    ".rb": ["^\\s*require(?:_relative)?\\s+['\"]([^'\"]+)['\"]"],
+    ".php": ["^\\s*(?:require|require_once|include|include_once)\\s*\\(?\\s*['\"]([^'\"]+)['\"]"],
+    ".swift": ["^\\s*import\\s+([\\w]+)"],
+    ".c": ["^\\s*#include\\s*[\"<]([^\">]+)[\">]"],
+    ".h": ["^\\s*#include\\s*[\"<]([^\">]+)[\">]"],
+    ".cpp": ["^\\s*#include\\s*[\"<]([^\">]+)[\">]"],
+    ".hpp": ["^\\s*#include\\s*[\"<]([^\">]+)[\">]"],
+    ".vue": ["^\\s*import\\s+.*?from\\s+['\"]([^'\"]+)['\"]"]
+  }
+}

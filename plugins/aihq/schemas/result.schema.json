@@ -1,0 +1,15 @@
+{
+  "type": "object",
+  "required": ["taskId", "agent", "status", "filesChanged", "summary", "contractVersion"],
+  "properties": {
+    "taskId": { "type": "string", "minLength": 1 },
+    "agent": { "type": "string", "minLength": 1 },
+    "status": { "type": "string", "enum": ["completed", "failed"] },
+    "filesChanged": { "type": "array", "items": { "type": "string" } },
+    "summary": { "type": "string", "minLength": 1 },
+    "publicInterfaces": { "type": "array", "items": { "type": "string" } },
+    "risks": { "type": "array", "items": { "type": "string" } },
+    "nextSteps": { "type": "array", "items": { "type": "string" } },
+    "contractVersion": { "type": "string", "minLength": 1 }
+  }
+}

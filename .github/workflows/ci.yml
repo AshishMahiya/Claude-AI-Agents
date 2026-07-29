@@ -1,0 +1,59 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: plugins/aihq/mcp
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install MCP server devDependencies
+        run: npm install
+
+      - name: Type-check
+        run: npx tsc --noEmit
+
+      - name: Validate every data/*.json and schemas/*.json file parses
+        run: |
+          node -e '
+            const fs = require("fs");
+            const path = require("path");
+            for (const dir of ["../data", "../schemas"]) {
+              for (const f of fs.readdirSync(dir)) {
+                if (!f.endsWith(".json")) continue;
+                const p = path.join(dir, f);
+                try { JSON.parse(fs.readFileSync(p, "utf8")); }
+                catch (e) { console.error(`Invalid JSON: ${p}: ${e.message}`); process.exit(1); }
+              }
+            }
+            console.log("All data/schema JSON files parse cleanly.");
+          '
+
+      - name: Rebuild bundle and diff against committed dist/
+        run: |
+          cp dist/aihq-kb.mjs.sha256 /tmp/before.sha256
+          node build.mjs
+          if ! diff -q dist/aihq-kb.mjs.sha256 /tmp/before.sha256 > /dev/null; then
+            echo "::error::plugins/aihq/mcp/dist/aihq-kb.mjs is stale — src/ changed but dist/ wasn't rebuilt and committed. Run 'npm run build' in plugins/aihq/mcp and commit the result."
+            exit 1
+          fi
+          echo "dist/aihq-kb.mjs matches a fresh rebuild of src/."
+
+      - name: Smoke test the built server (unadopted + adopted project paths)
+        run: node test/smoke.mjs && node test/smoke-adopted.mjs
+
+      - name: Adversarial scope-guard check
+        working-directory: plugins/aihq/hooks
+        run: node test-scope-guard.manual.mjs

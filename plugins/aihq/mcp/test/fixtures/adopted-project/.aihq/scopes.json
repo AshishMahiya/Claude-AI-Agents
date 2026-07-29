@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "roles": {
+    "backend": {
+      "read": ["src/**"],
+      "write": ["src/**"],
+      "deny": ["web/**"],
+      "bashPolicy": "allowlist",
+      "bashAllowlist": ["npm test", "npm run build", "npm run lint"]
+    },
+    "frontend": {
+      "read": ["web/**"],
+      "write": ["web/**"],
+      "deny": ["src/**"],
+      "bashPolicy": "allowlist",
+      "bashAllowlist": ["npm test", "npm run build"]
+    }
+  }
+}

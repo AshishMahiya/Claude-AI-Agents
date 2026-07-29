@@ -1,0 +1,46 @@
+{
+  "_comment": "Marker-file signatures for cheap stack detection during bootstrap. Confidence pre-fills the AskUserQuestion default but NEVER skips the question — see skills/bootstrap-project. Add a stack by adding an entry here, no code change.",
+  "signatures": [
+    { "id": "node-typescript", "markers": ["package.json", "tsconfig.json"], "facts": { "language": "typescript", "buildCmd": "npm run build", "testCmd": "npm test", "lintCmd": "npm run lint" }, "confidence": 0.9 },
+    { "id": "node-javascript", "markers": ["package.json"], "excludeMarkers": ["tsconfig.json"], "facts": { "language": "javascript", "buildCmd": "npm run build", "testCmd": "npm test" }, "confidence": 0.75 },
+    { "id": "python-pyproject", "markers": ["pyproject.toml"], "facts": { "language": "python", "testCmd": "pytest", "lintCmd": "ruff check ." }, "confidence": 0.85 },
+    { "id": "python-requirements", "markers": ["requirements.txt"], "facts": { "language": "python", "testCmd": "pytest" }, "confidence": 0.7 },
+    { "id": "dotnet-sln", "markers": ["*.sln"], "facts": { "language": "csharp", "buildCmd": "dotnet build", "testCmd": "dotnet test" }, "confidence": 0.9 },
+    { "id": "dotnet-csproj", "markers": ["*.csproj"], "facts": { "language": "csharp", "buildCmd": "dotnet build", "testCmd": "dotnet test" }, "confidence": 0.85 },
+    { "id": "java-maven", "markers": ["pom.xml"], "facts": { "language": "java", "buildCmd": "mvn package", "testCmd": "mvn test" }, "confidence": 0.85 },
+    { "id": "java-gradle", "markers": ["build.gradle", "build.gradle.kts"], "facts": { "language": "java", "buildCmd": "./gradlew build", "testCmd": "./gradlew test" }, "confidence": 0.85 },
+    { "id": "go-modules", "markers": ["go.mod"], "facts": { "language": "go", "buildCmd": "go build ./...", "testCmd": "go test ./..." }, "confidence": 0.9 },
+    { "id": "rust-cargo", "markers": ["Cargo.toml"], "facts": { "language": "rust", "buildCmd": "cargo build", "testCmd": "cargo test" }, "confidence": 0.9 },
+    { "id": "ruby-bundler", "markers": ["Gemfile"], "facts": { "language": "ruby", "testCmd": "bundle exec rspec" }, "confidence": 0.85 },
+    { "id": "php-composer", "markers": ["composer.json"], "facts": { "language": "php", "testCmd": "vendor/bin/phpunit" }, "confidence": 0.85 },
+    { "id": "swift-package", "markers": ["Package.swift"], "facts": { "language": "swift", "buildCmd": "swift build", "testCmd": "swift test" }, "confidence": 0.9 },
+    { "id": "kotlin-gradle", "markers": ["build.gradle.kts"], "facts": { "language": "kotlin", "buildCmd": "./gradlew build" }, "confidence": 0.7 },
+    { "id": "elixir-mix", "markers": ["mix.exs"], "facts": { "language": "elixir", "testCmd": "mix test" }, "confidence": 0.9 },
+    { "id": "dart-flutter", "markers": ["pubspec.yaml"], "facts": { "language": "dart", "testCmd": "flutter test" }, "confidence": 0.85 },
+
+    { "id": "react-frontend", "markers": ["package.json:react"], "facts": { "role": "frontend", "framework": "react" }, "confidence": 0.85 },
+    { "id": "vue-frontend", "markers": ["package.json:vue"], "facts": { "role": "frontend", "framework": "vue" }, "confidence": 0.85 },
+    { "id": "angular-frontend", "markers": ["angular.json"], "facts": { "role": "frontend", "framework": "angular" }, "confidence": 0.9 },
+    { "id": "svelte-frontend", "markers": ["package.json:svelte"], "facts": { "role": "frontend", "framework": "svelte" }, "confidence": 0.85 },
+    { "id": "nextjs", "markers": ["next.config.js", "next.config.mjs", "next.config.ts"], "facts": { "role": "frontend", "framework": "next" }, "confidence": 0.9 },
+
+    { "id": "django-backend", "markers": ["manage.py"], "facts": { "role": "backend", "framework": "django", "language": "python" }, "confidence": 0.9 },
+    { "id": "fastapi-backend", "markers": ["package.json:fastapi"], "facts": { "role": "backend", "framework": "fastapi", "language": "python" }, "confidence": 0.7 },
+    { "id": "rails-backend", "markers": ["config/application.rb"], "facts": { "role": "backend", "framework": "rails", "language": "ruby" }, "confidence": 0.9 },
+    { "id": "spring-backend", "markers": ["src/main/java"], "facts": { "role": "backend", "framework": "spring", "language": "java" }, "confidence": 0.6 },
+    { "id": "aspnet-backend", "markers": ["Startup.cs", "Program.cs"], "facts": { "role": "backend", "framework": "aspnet", "language": "csharp" }, "confidence": 0.75 },
+    { "id": "express-backend", "markers": ["package.json:express"], "facts": { "role": "backend", "framework": "express", "language": "javascript" }, "confidence": 0.7 },
+    { "id": "nestjs-backend", "markers": ["package.json:@nestjs/core"], "facts": { "role": "backend", "framework": "nestjs", "language": "typescript" }, "confidence": 0.85 },
+
+    { "id": "postgres-db", "markers": ["docker-compose.yml:postgres", "migrations/**/*.sql"], "facts": { "database": "postgres" }, "confidence": 0.6 },
+    { "id": "mysql-db", "markers": ["docker-compose.yml:mysql"], "facts": { "database": "mysql" }, "confidence": 0.55 },
+    { "id": "mongodb-db", "markers": ["package.json:mongoose"], "facts": { "database": "mongodb" }, "confidence": 0.6 },
+    { "id": "sqlite-db", "markers": ["*.sqlite", "*.sqlite3"], "facts": { "database": "sqlite" }, "confidence": 0.5 },
+    { "id": "prisma-orm", "markers": ["prisma/schema.prisma"], "facts": { "database": "prisma-managed", "orm": "prisma" }, "confidence": 0.85 },
+    { "id": "efcore-orm", "markers": ["Migrations/**/*.cs"], "facts": { "orm": "efcore" }, "confidence": 0.55 }
+  ],
+  "notes": [
+    "Markers of the form 'file:token' mean: file exists AND contains token (e.g. a dependency name in package.json). The bootstrap skill greps for the token rather than fully parsing the manifest, to stay cheap.",
+    "Every fact this table produces is only ever a PRE-FILL for the mandatory AskUserQuestion in bootstrap-project/references/detection.md. It never silently becomes configuration."
+  ]
+}

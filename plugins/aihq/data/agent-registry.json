@@ -1,0 +1,89 @@
+{
+  "_comment": "Framework-level agent roster. Bootstrap resolves each role's 'layer' into concrete globs from this project's config.layers, then writes the result into .aihq/scopes.json and .aihq/agents/<role>.md. Project-specific roles added via /aihq:add-agent live in .aihq/config.json -> overrides.agents instead, in the same shape.",
+  "roles": [
+    {
+      "role": "frontend",
+      "displayName": "Frontend",
+      "color": "blue",
+      "responsibility": "Own the presentation layer: components, pages, routing, styling, client state, frontend services.",
+      "readLayers": ["frontend"],
+      "writeLayers": ["frontend"],
+      "denyLayers": ["backend", "database", "infra"],
+      "bashPolicy": "allowlist",
+      "bashAllowlistCommands": ["build", "test", "lint"],
+      "tools": ["Read", "Edit", "Write", "Grep", "Glob", "Bash"],
+      "namespaces": ["index", "arch", "search", "cache", "git", "docs", "board", "metrics"],
+      "checklist": "frontend"
+    },
+    {
+      "role": "backend",
+      "displayName": "Backend",
+      "color": "green",
+      "responsibility": "Own server-side implementation: controllers, services, business logic, APIs, authentication, backend infrastructure.",
+      "readLayers": ["backend"],
+      "writeLayers": ["backend"],
+      "denyLayers": ["frontend"],
+      "bashPolicy": "allowlist",
+      "bashAllowlistCommands": ["build", "test", "lint", "install"],
+      "tools": ["Read", "Edit", "Write", "Grep", "Glob", "Bash"],
+      "namespaces": ["index", "arch", "search", "cache", "git", "docs", "board", "metrics"],
+      "checklist": "backend"
+    },
+    {
+      "role": "database",
+      "displayName": "Database",
+      "color": "orange",
+      "responsibility": "Own data architecture: tables, views, stored procedures, migrations, ORM models, relationships.",
+      "readLayers": ["database"],
+      "writeLayers": ["database"],
+      "denyLayers": ["frontend"],
+      "bashPolicy": "allowlist",
+      "bashAllowlistCommands": ["test"],
+      "tools": ["Read", "Edit", "Write", "Grep", "Glob", "Bash"],
+      "namespaces": ["index", "arch", "search", "cache", "git", "docs", "board", "metrics", "db"],
+      "checklist": "database"
+    },
+    {
+      "role": "qa",
+      "displayName": "QA",
+      "color": "yellow",
+      "responsibility": "Generate and run tests, validate acceptance criteria, regression/performance/security checks.",
+      "readLayers": ["frontend", "backend", "database"],
+      "writeLayers": ["tests"],
+      "denyLayers": [],
+      "bashPolicy": "allowlist",
+      "bashAllowlistCommands": ["build", "test", "lint"],
+      "tools": ["Read", "Edit", "Write", "Grep", "Glob", "Bash"],
+      "namespaces": ["index", "arch", "search", "cache", "git", "docs", "board", "metrics"],
+      "checklist": "qa"
+    },
+    {
+      "role": "docs",
+      "displayName": "Documentation",
+      "color": "cyan",
+      "responsibility": "Maintain API docs, architecture docs, changelog, README, user guides.",
+      "readLayers": ["frontend", "backend", "database"],
+      "writeLayers": ["docs"],
+      "denyLayers": [],
+      "bashPolicy": "deny",
+      "bashAllowlistCommands": [],
+      "tools": ["Read", "Edit", "Write", "Grep", "Glob"],
+      "namespaces": ["index", "arch", "search", "cache", "git", "docs", "board", "metrics"],
+      "checklist": "docs"
+    },
+    {
+      "role": "security",
+      "displayName": "Security",
+      "color": "red",
+      "responsibility": "Cross-cutting security review and remediation: auth, secrets handling, injection risks, dependency exposure.",
+      "readLayers": ["frontend", "backend", "database", "infra"],
+      "writeLayers": ["frontend", "backend", "database"],
+      "denyLayers": [],
+      "bashPolicy": "allowlist",
+      "bashAllowlistCommands": ["test"],
+      "tools": ["Read", "Edit", "Write", "Grep", "Glob", "Bash"],
+      "namespaces": ["index", "arch", "search", "cache", "git", "docs", "board", "metrics"],
+      "checklist": "security"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+node_modules/
+*.tsbuildinfo
+npm-debug.log*
+
+# Target-project generated cache never belongs in this repo either,
+# but fixtures may include a committed .aihq/ for CI — cache dirs stay out.
+**/.aihq/cache/
+
+# The adopted-project test fixture ships only its hand-authored
+# config.json/scopes.json; board and knowledge output is regenerated fresh
+# by test/smoke-adopted.mjs on every run and shouldn't be committed.
+plugins/aihq/mcp/test/fixtures/adopted-project/.aihq/board/
+plugins/aihq/mcp/test/fixtures/adopted-project/.aihq/knowledge/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local editor/session state
+.claude/settings.local.json

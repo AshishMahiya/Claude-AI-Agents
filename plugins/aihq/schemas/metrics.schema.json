@@ -1,0 +1,11 @@
+{
+  "type": "object",
+  "required": ["ts", "event"],
+  "properties": {
+    "ts": { "type": "string" },
+    "event": { "type": "string" },
+    "agentId": { "type": "string" },
+    "agentType": { "type": "string" },
+    "taskId": { "type": "string" }
+  }
+}

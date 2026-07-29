@@ -1,0 +1,8 @@
+{
+  "name": "aihq",
+  "version": "0.1.0",
+  "description": "AI Software Company framework: a Planner agent coordinates focused specialist agents through a shared MCP knowledge base and JSON-only task contracts, minimizing token usage on any project or language.",
+  "author": {
+    "name": "AshishMahiya"
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "_comment": "Per-extension regex rules for cheap, language-agnostic symbol extraction. Each rule's first capture group is the symbol name. Add a language by adding an entry here — no code change required.",
+  "rules": {
+    ".ts": [
+      { "kind": "function", "pattern": "^\\s*(?:export\\s+)?(?:async\\s+)?function\\s+([A-Za-z_$][\\w$]*)" },
+      { "kind": "class", "pattern": "^\\s*(?:export\\s+)?(?:abstract\\s+)?class\\s+([A-Za-z_$][\\w$]*)" },
+      { "kind": "interface", "pattern": "^\\s*(?:export\\s+)?interface\\s+([A-Za-z_$][\\w$]*)" },
+      { "kind": "type", "pattern": "^\\s*(?:export\\s+)?type\\s+([A-Za-z_$][\\w$]*)" },
+      { "kind": "const", "pattern": "^\\s*export\\s+const\\s+([A-Za-z_$][\\w$]*)" },
+      { "kind": "method", "pattern": "^\\s{2,}(?:public\\s+|private\\s+|protected\\s+|async\\s+|static\\s+)*([A-Za-z_$][\\w$]*)\\s*\\(" }
+    ],
+    ".tsx": [{ "kind": "component", "pattern": "^\\s*(?:export\\s+)?(?:default\\s+)?function\\s+([A-Z][\\w]*)" }],
+    ".js": [
+      { "kind": "function", "pattern": "^\\s*(?:export\\s+)?(?:async\\s+)?function\\s+([A-Za-z_$][\\w$]*)" },
+      { "kind": "class", "pattern": "^\\s*(?:export\\s+)?class\\s+([A-Za-z_$][\\w$]*)" },
+      { "kind": "const", "pattern": "^\\s*(?:export\\s+)?const\\s+([A-Za-z_$][\\w$]*)\\s*=" }
+    ],
+    ".jsx": [{ "kind": "component", "pattern": "^\\s*(?:export\\s+)?(?:default\\s+)?function\\s+([A-Z][\\w]*)" }],
+    ".mjs": [{ "kind": "function", "pattern": "^\\s*(?:export\\s+)?(?:async\\s+)?function\\s+([A-Za-z_$][\\w$]*)" }],
+    ".py": [
+      { "kind": "function", "pattern": "^\\s*def\\s+([A-Za-z_]\\w*)\\s*\\(" },
+      { "kind": "class", "pattern": "^\\s*class\\s+([A-Za-z_]\\w*)" }
+    ],
+    ".cs": [
+      { "kind": "class", "pattern": "^\\s*(?:public|internal|private|protected)?\\s*(?:abstract\\s+|sealed\\s+|static\\s+|partial\\s+)*class\\s+([A-Za-z_]\\w*)" },
+      { "kind": "interface", "pattern": "^\\s*(?:public|internal)?\\s*interface\\s+([A-Za-z_]\\w*)" },
+      { "kind": "method", "pattern": "^\\s*(?:public|private|protected|internal|static|async|override|virtual|\\s)+[\\w<>\\[\\],\\.]+\\s+([A-Za-z_]\\w*)\\s*\\(" },
+      { "kind": "record", "pattern": "^\\s*(?:public\\s+)?record\\s+([A-Za-z_]\\w*)" }
+    ],
+    ".java": [
+      { "kind": "class", "pattern": "^\\s*(?:public|private|protected)?\\s*(?:abstract\\s+|final\\s+|static\\s+)*class\\s+([A-Za-z_]\\w*)" },
+      { "kind": "interface", "pattern": "^\\s*(?:public\\s+)?interface\\s+([A-Za-z_]\\w*)" },
+      { "kind": "method", "pattern": "^\\s*(?:public|private|protected|static|\\s)+[\\w<>\\[\\],\\.]+\\s+([A-Za-z_]\\w*)\\s*\\(" }
+    ],
+    ".kt": [
+      { "kind": "class", "pattern": "^\\s*(?:data\\s+|sealed\\s+|abstract\\s+)?class\\s+([A-Za-z_]\\w*)" },
+      { "kind": "function", "pattern": "^\\s*fun\\s+([A-Za-z_]\\w*)\\s*\\(" }
+    ],
+    ".go": [
+      { "kind": "function", "pattern": "^func\\s+(?:\\([^)]*\\)\\s*)?([A-Za-z_]\\w*)\\s*\\(" },
+      { "kind": "type", "pattern": "^type\\s+([A-Za-z_]\\w*)\\s+(?:struct|interface)" }
+    ],
+    ".rs": [
+      { "kind": "function", "pattern": "^\\s*(?:pub\\s+)?(?:async\\s+)?fn\\s+([A-Za-z_]\\w*)" },
+      { "kind": "struct", "pattern": "^\\s*(?:pub\\s+)?struct\\s+([A-Za-z_]\\w*)" },
+      { "kind": "enum", "pattern": "^\\s*(?:pub\\s+)?enum\\s+([A-Za-z_]\\w*)" },
+      { "kind": "trait", "pattern": "^\\s*(?:pub\\s+)?trait\\s+([A-Za-z_]\\w*)" }
+    ],
+    ".rb": [
+      { "kind": "class", "pattern": "^\\s*class\\s+([A-Za-z_]\\w*)" },
+      { "kind": "module", "pattern": "^\\s*module\\s+([A-Za-z_]\\w*)" },
+      { "kind": "method", "pattern": "^\\s*def\\s+([A-Za-z_][\\w?!]*)" }
+    ],
+    ".php": [
+      { "kind": "class", "pattern": "^\\s*(?:abstract\\s+|final\\s+)?class\\s+([A-Za-z_]\\w*)" },
+      { "kind": "function", "pattern": "^\\s*(?:public\\s+|private\\s+|protected\\s+|static\\s+)*function\\s+([A-Za-z_]\\w*)" }
+    ],
+    ".swift": [
+      { "kind": "class", "pattern": "^\\s*(?:public\\s+|final\\s+)?class\\s+([A-Za-z_]\\w*)" },
+      { "kind": "struct", "pattern": "^\\s*(?:public\\s+)?struct\\s+([A-Za-z_]\\w*)" },
+      { "kind": "function", "pattern": "^\\s*(?:public\\s+)?func\\s+([A-Za-z_]\\w*)" }
+    ],
+    ".sql": [
+      { "kind": "table", "pattern": "^\\s*create\\s+table\\s+(?:if\\s+not\\s+exists\\s+)?[\"'`]?([A-Za-z_][\\w.]*)", "flags": "i" },
+      { "kind": "view", "pattern": "^\\s*create\\s+(?:or\\s+replace\\s+)?view\\s+[\"'`]?([A-Za-z_][\\w.]*)", "flags": "i" },
+      { "kind": "procedure", "pattern": "^\\s*create\\s+(?:or\\s+replace\\s+)?(?:procedure|function)\\s+[\"'`]?([A-Za-z_][\\w.]*)", "flags": "i" }
+    ],
+    ".vue": [{ "kind": "component", "pattern": "^\\s*(?:export\\s+default\\s+)?(?:defineComponent\\s*\\(\\s*)?\\{?\\s*name:\\s*['\"]([A-Za-z_][\\w]*)" }],
+    ".svelte": [],
+    ".css": [{ "kind": "class-selector", "pattern": "^\\.([A-Za-z_-][\\w-]*)\\s*\\{" }],
+    ".scss": [{ "kind": "class-selector", "pattern": "^\\.([A-Za-z_-][\\w-]*)\\s*\\{" }]
+  },
+  "genericFallback": {
+    "pattern": "^([A-Za-z_@#$][^\\n]{0,120}[({:=])",
+    "kind": "unknown"
+  }
+}

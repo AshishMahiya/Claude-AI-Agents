@@ -1,0 +1,97 @@
+{
+  "_comment": "Given the user's answered language (Phase 1.5), AIHQ resolves the whole toolchain from here (Phase 1.6) instead of asking further questions. 'updated' is a date stamp so /aihq:doctor can flag stale packs. For an existing codebase the repo's actual manifest always wins; a pack only fills genuine gaps and every addition becomes a proposed task, never a silent install. Add a language by adding an entry here.",
+  "packs": [
+    {
+      "id": "backend/python", "language": "python", "role": "backend", "updated": "2026-01",
+      "packages": { "framework": "fastapi", "server": "uvicorn[standard]", "orm": "sqlalchemy", "migrations": "alembic", "validation": "pydantic", "test": "pytest", "lint": "ruff", "format": "ruff format", "typecheck": "mypy" },
+      "manifest": "pyproject.toml", "installCmd": "pip install -e '.[dev]'", "buildCmd": null, "testCmd": "pytest", "lintCmd": "ruff check .",
+      "layout": { "src": "src/<pkg>/", "tests": "tests/", "migrations": "migrations/" },
+      "layerGlobs": { "backend": ["src/**/*.py"], "database": ["migrations/**", "src/**/models/**"] }
+    },
+    {
+      "id": "backend/node-typescript", "language": "typescript", "role": "backend", "updated": "2026-01",
+      "packages": { "framework": "express", "validation": "zod", "orm": "prisma", "test": "vitest", "lint": "eslint", "format": "prettier", "typecheck": "tsc" },
+      "manifest": "package.json", "installCmd": "npm install", "buildCmd": "npm run build", "testCmd": "npm test", "lintCmd": "npm run lint",
+      "layout": { "src": "src/", "tests": "src/**/*.test.ts", "migrations": "prisma/migrations/" },
+      "layerGlobs": { "backend": ["src/**/*.ts"], "database": ["prisma/**"] }
+    },
+    {
+      "id": "backend/csharp", "language": "csharp", "role": "backend", "updated": "2026-01",
+      "packages": { "framework": "aspnetcore", "orm": "efcore", "validation": "FluentValidation", "test": "xunit", "lint": "dotnet format" },
+      "manifest": "*.csproj", "installCmd": "dotnet restore", "buildCmd": "dotnet build", "testCmd": "dotnet test", "lintCmd": "dotnet format --verify-no-changes",
+      "layout": { "src": "src/", "tests": "tests/", "migrations": "Migrations/" },
+      "layerGlobs": { "backend": ["src/**/*.cs"], "database": ["Migrations/**"] }
+    },
+    {
+      "id": "backend/java", "language": "java", "role": "backend", "updated": "2026-01",
+      "packages": { "framework": "spring-boot", "orm": "spring-data-jpa", "migrations": "flyway", "test": "junit5", "lint": "checkstyle" },
+      "manifest": "pom.xml", "installCmd": "mvn install -DskipTests", "buildCmd": "mvn package", "testCmd": "mvn test", "lintCmd": "mvn checkstyle:check",
+      "layout": { "src": "src/main/java/", "tests": "src/test/java/", "migrations": "src/main/resources/db/migration/" },
+      "layerGlobs": { "backend": ["src/main/java/**"], "database": ["src/main/resources/db/migration/**"] }
+    },
+    {
+      "id": "backend/go", "language": "go", "role": "backend", "updated": "2026-01",
+      "packages": { "framework": "chi", "orm": "sqlc", "migrations": "goose", "test": "go test (stdlib)", "lint": "golangci-lint" },
+      "manifest": "go.mod", "installCmd": "go mod download", "buildCmd": "go build ./...", "testCmd": "go test ./...", "lintCmd": "golangci-lint run",
+      "layout": { "src": "internal/", "tests": "internal/**/*_test.go", "migrations": "migrations/" },
+      "layerGlobs": { "backend": ["internal/**", "cmd/**"], "database": ["migrations/**"] }
+    },
+    {
+      "id": "backend/ruby", "language": "ruby", "role": "backend", "updated": "2026-01",
+      "packages": { "framework": "rails", "orm": "activerecord", "test": "rspec", "lint": "rubocop" },
+      "manifest": "Gemfile", "installCmd": "bundle install", "testCmd": "bundle exec rspec", "lintCmd": "bundle exec rubocop",
+      "layout": { "src": "app/", "tests": "spec/", "migrations": "db/migrate/" },
+      "layerGlobs": { "backend": ["app/controllers/**", "app/services/**"], "database": ["db/migrate/**", "app/models/**"] }
+    },
+    {
+      "id": "backend/php", "language": "php", "role": "backend", "updated": "2026-01",
+      "packages": { "framework": "laravel", "orm": "eloquent", "test": "phpunit", "lint": "phpstan" },
+      "manifest": "composer.json", "installCmd": "composer install", "testCmd": "vendor/bin/phpunit", "lintCmd": "vendor/bin/phpstan analyse",
+      "layout": { "src": "app/", "tests": "tests/", "migrations": "database/migrations/" },
+      "layerGlobs": { "backend": ["app/Http/**", "app/Services/**"], "database": ["database/migrations/**", "app/Models/**"] }
+    },
+
+    {
+      "id": "frontend/react-typescript", "language": "typescript", "role": "frontend", "updated": "2026-01",
+      "packages": { "framework": "react", "bundler": "vite", "styling": "css-modules", "test": "vitest + @testing-library/react", "lint": "eslint", "format": "prettier" },
+      "manifest": "package.json", "installCmd": "npm install", "buildCmd": "npm run build", "testCmd": "npm test", "lintCmd": "npm run lint",
+      "layout": { "src": "src/", "tests": "src/**/*.test.tsx" },
+      "layerGlobs": { "frontend": ["src/**/*.{tsx,ts,css}"] }
+    },
+    {
+      "id": "frontend/vue-typescript", "language": "typescript", "role": "frontend", "updated": "2026-01",
+      "packages": { "framework": "vue", "bundler": "vite", "state": "pinia", "test": "vitest", "lint": "eslint" },
+      "manifest": "package.json", "installCmd": "npm install", "buildCmd": "npm run build", "testCmd": "npm test",
+      "layout": { "src": "src/", "tests": "src/**/*.spec.ts" },
+      "layerGlobs": { "frontend": ["src/**/*.{vue,ts,css}"] }
+    },
+    {
+      "id": "frontend/angular", "language": "typescript", "role": "frontend", "updated": "2026-01",
+      "packages": { "framework": "angular", "test": "jasmine + karma", "lint": "eslint" },
+      "manifest": "package.json", "installCmd": "npm install", "buildCmd": "ng build", "testCmd": "ng test",
+      "layout": { "src": "src/app/", "tests": "src/app/**/*.spec.ts" },
+      "layerGlobs": { "frontend": ["src/app/**"] }
+    },
+    {
+      "id": "frontend/svelte", "language": "typescript", "role": "frontend", "updated": "2026-01",
+      "packages": { "framework": "sveltekit", "bundler": "vite", "test": "vitest" },
+      "manifest": "package.json", "installCmd": "npm install", "buildCmd": "npm run build", "testCmd": "npm test",
+      "layout": { "src": "src/", "tests": "src/**/*.test.ts" },
+      "layerGlobs": { "frontend": ["src/**/*.{svelte,ts,css}"] }
+    },
+    {
+      "id": "frontend/swift-ios", "language": "swift", "role": "frontend", "updated": "2026-01",
+      "packages": { "framework": "swiftui", "test": "xctest" },
+      "manifest": "Package.swift", "buildCmd": "swift build", "testCmd": "swift test",
+      "layout": { "src": "Sources/", "tests": "Tests/" },
+      "layerGlobs": { "frontend": ["Sources/**"] }
+    },
+    {
+      "id": "frontend/kotlin-android", "language": "kotlin", "role": "frontend", "updated": "2026-01",
+      "packages": { "framework": "jetpack-compose", "test": "junit + espresso" },
+      "manifest": "build.gradle.kts", "buildCmd": "./gradlew assemble", "testCmd": "./gradlew test",
+      "layout": { "src": "app/src/main/", "tests": "app/src/test/" },
+      "layerGlobs": { "frontend": ["app/src/main/**"] }
+    }
+  ]
+}

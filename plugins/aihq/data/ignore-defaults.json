@@ -1,0 +1,19 @@
+{
+  "dirs": [
+    ".git", ".hg", ".svn", "node_modules", "vendor", "bower_components",
+    "dist", "build", "out", "target", "bin", "obj", ".next", ".nuxt", ".output",
+    ".venv", "venv", "__pycache__", ".pytest_cache", ".mypy_cache", ".tox",
+    ".gradle", ".idea", ".vscode", ".vs", "coverage", ".nyc_output",
+    ".aihq", ".claude", ".terraform", ".serverless", "cdk.out", "Pods",
+    "DerivedData", ".dart_tool", ".pub-cache", "packages"
+  ],
+  "fileGlobs": [
+    "*.min.js", "*.min.css", "*.map", "*.lock", "package-lock.json",
+    "yarn.lock", "pnpm-lock.yaml", "composer.lock", "Gemfile.lock",
+    "poetry.lock", "*.log", "*.sqlite", "*.sqlite3", "*.db",
+    "*.png", "*.jpg", "*.jpeg", "*.gif", "*.ico", "*.svg", "*.webp",
+    "*.woff", "*.woff2", "*.ttf", "*.eot", "*.pdf", "*.zip", "*.tar", "*.gz",
+    "*.exe", "*.dll", "*.so", "*.dylib", "*.class", "*.pyc", "*.o"
+  ],
+  "maxFileSizeBytes": 1048576
+}

@@ -1,0 +1,10 @@
+{
+  "kb": {
+    "command": "node",
+    "args": ["${CLAUDE_PLUGIN_ROOT}/mcp/dist/aihq-kb.mjs"],
+    "env": {
+      "AIHQ_PROJECT_DIR": "${CLAUDE_PROJECT_DIR}"
+    },
+    "timeout": 120000
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "_comment": "Checklist items assembled into .aihq/checklists/<role>.md during bootstrap, filtered by role tag and (optionally) this project's stack facts. Add an item by adding an entry here, no code change.",
+  "items": [
+    { "id": "shared-tests-pass", "roles": ["frontend", "backend", "database", "qa", "security"], "text": "Run this project's test command and confirm it passes before submitting." },
+    { "id": "shared-lint-clean", "roles": ["frontend", "backend", "database"], "text": "Run the lint command; fix or explicitly justify any new warnings." },
+    { "id": "shared-no-unrelated-changes", "roles": ["frontend", "backend", "database", "qa", "docs", "security"], "text": "filesChanged contains only files this task required — no unrelated refactors." },
+    { "id": "shared-scope-respected", "roles": ["frontend", "backend", "database", "qa", "docs", "security"], "text": "Everything changed is within your brief's owned paths." },
+
+    { "id": "frontend-no-inline-secrets", "roles": ["frontend"], "text": "No API keys, tokens, or secrets committed to client-side code." },
+    { "id": "frontend-a11y-basic", "roles": ["frontend"], "text": "Interactive elements have accessible labels; new components don't remove existing ones." },
+    { "id": "frontend-no-console-log", "roles": ["frontend"], "text": "No leftover console.log/debugger statements in changed files." },
+    { "id": "frontend-typescript-no-any", "roles": ["frontend"], "stackTags": ["typescript"], "text": "No new `any` in public component props or exported function signatures." },
+
+    { "id": "backend-input-validated", "roles": ["backend"], "text": "New endpoint/handler inputs are validated, not trusted as-is." },
+    { "id": "backend-error-handling", "roles": ["backend"], "text": "New code paths handle their documented error cases, not just the happy path." },
+    { "id": "backend-no-secrets-in-code", "roles": ["backend"], "text": "Secrets/config come from environment or config, not hardcoded." },
+    { "id": "backend-typescript-no-any", "roles": ["backend"], "stackTags": ["typescript"], "text": "No new `any` in exported function signatures." },
+    { "id": "backend-parameterized-sql", "roles": ["backend"], "stackTags": ["has-db"], "text": "Any raw SQL is parameterized — no string-concatenated queries." },
+
+    { "id": "database-migration-reversible", "roles": ["database"], "stackTags": ["has-db"], "text": "New migrations have a working down/rollback path, or the irreversibility is explicitly called out in risks." },
+    { "id": "database-no-destructive-without-flag", "roles": ["database"], "stackTags": ["has-db"], "text": "Destructive schema changes (drop column/table) are flagged in risks, not silently applied." },
+    { "id": "database-indexes-considered", "roles": ["database"], "stackTags": ["has-db"], "text": "New foreign keys or frequently-queried columns have an index, or the omission is deliberate." },
+
+    { "id": "qa-criteria-checked-individually", "roles": ["qa"], "text": "Each acceptance criterion is reported pass/fail individually, not just an overall verdict." },
+    { "id": "qa-regression-considered", "roles": ["qa"], "text": "Existing tests for the touched module still pass, not just new ones." },
+
+    { "id": "docs-matches-public-interfaces", "roles": ["docs"], "text": "Documentation reflects the result's publicInterfaces, not the internal implementation." },
+    { "id": "docs-changelog-updated", "roles": ["docs"], "text": "User-facing changes are reflected in the changelog if one exists." },
+
+    { "id": "security-severity-honest", "roles": ["security"], "text": "Severity ratings reflect actual exploitability, not worst-case speculation." },
+    { "id": "security-out-of-scope-flagged", "roles": ["security"], "text": "Anything found but not fixed (out of this task's scope) is listed in risks, not dropped." }
+  ]
+}
