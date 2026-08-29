@@ -29,6 +29,13 @@ checklists, a task board, and a short marked section in `CLAUDE.md`. See
 [`docs/troubleshooting.md`](docs/troubleshooting.md) if something looks off, and
 [`docs/adding-agents.md`](docs/adding-agents.md) to add a new specialist later.
 
+## Other plugins in this marketplace
+
+**`remotion-video`** — a skill for building, previewing, and rendering
+programmatic videos with [Remotion](https://remotion.dev). Install with
+`/plugin install remotion-video` after adding the marketplace above. See
+[`plugins/remotion-video/skills/remotion-video/SKILL.md`](plugins/remotion-video/skills/remotion-video/SKILL.md).
+
 ## Status
 
 Early build. See the phased build order in [`docs/architecture.md`](docs/architecture.md#build-order).

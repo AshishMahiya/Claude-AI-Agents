@@ -15,6 +15,16 @@
       "category": "development",
       "source": "./plugins/aihq",
       "homepage": "https://github.com/AshishMahiya/Claude-AI-Agents"
+    },
+    {
+      "name": "remotion-video",
+      "description": "Skill for building, previewing, and rendering programmatic videos with Remotion (React-based video framework) — animated explainers, motion graphics, data-driven videos, and short-form video.",
+      "author": {
+        "name": "AshishMahiya"
+      },
+      "category": "productivity",
+      "source": "./plugins/remotion-video",
+      "homepage": "https://github.com/AshishMahiya/Claude-AI-Agents"
     }
   ]
 }

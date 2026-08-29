@@ -1,0 +1,8 @@
+{
+  "name": "remotion-video",
+  "version": "0.1.0",
+  "description": "Skill for building, previewing, and rendering programmatic videos with Remotion (React-based video framework) — animated explainers, motion graphics, data-driven videos, and short-form video.",
+  "author": {
+    "name": "AshishMahiya"
+  }
+}
