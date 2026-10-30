@@ -1,7 +1,10 @@
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Options;
 using StudyHub.Api.Api;
 using StudyHub.Api.Content;
 using StudyHub.Api.Data;
+using StudyHub.Api.Llm;
+using StudyHub.Api.Tutor;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -9,6 +12,27 @@ var connectionString = builder.Configuration.GetConnectionString("StudyHub") ?? 
 builder.Services.AddDbContext<StudyHubDbContext>(options => options.UseSqlite(connectionString));
 builder.Services.AddSingleton(TimeProvider.System);
 builder.Services.AddScoped<ContentSeeder>();
+builder.Services.AddScoped<TutorIndex>();
+
+builder.Services.Configure<LlmOptions>(builder.Configuration.GetSection(LlmOptions.SectionName));
+
+builder.Services.AddHttpClient<AnthropicLlmClient>(client =>
+{
+    client.BaseAddress = new Uri("https://api.anthropic.com/");
+    client.Timeout = Timeout.InfiniteTimeSpan; // Streams can run longer than the default timeout.
+});
+
+builder.Services.AddSingleton<ILlmClient>(sp =>
+{
+    var provider = sp.GetRequiredService<IOptions<LlmOptions>>().Value.Provider;
+
+    return provider switch
+    {
+        "Fake" => new FakeLlmClient(),
+        "Anthropic" => sp.GetRequiredService<AnthropicLlmClient>(),
+        _ => throw new InvalidOperationException($"Unknown Llm:Provider '{provider}'. Use Fake or Anthropic.")
+    };
+});
 
 builder.Services.AddCors(options => options.AddDefaultPolicy(policy =>
     policy.WithOrigins("http://localhost:5173")
@@ -30,6 +54,7 @@ await using (var scope = app.Services.CreateAsyncScope())
     app.Logger.LogInformation("Seeded {Phases} phases and {Lessons} lessons from {Path}", result.Phases, result.Lessons, phasesPath);
 
     await SettingsEndpoints.EnsureAsync(db, scope.ServiceProvider.GetRequiredService<TimeProvider>());
+    await scope.ServiceProvider.GetRequiredService<TutorIndex>().RebuildAsync();
 }
 
 app.UseCors();
@@ -39,6 +64,7 @@ app.MapPhaseEndpoints();
 app.MapProgressEndpoints();
 app.MapDashboardEndpoints();
 app.MapSettingsEndpoints();
+app.MapTutorEndpoints();
 
 app.Run();
 

@@ -1,12 +1,41 @@
 using System.Net;
 using System.Net.Http.Json;
+using System.Runtime.CompilerServices;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using StudyHub.Api.Api;
+using StudyHub.Api.Llm;
 
 namespace StudyHub.Api.Tests;
+
+/// <summary>Stands in for the model provider and records what the tutor sent it.</summary>
+public sealed class SpyLlmClient : ILlmClient
+{
+    public int Calls { get; private set; }
+    public string? SystemPrompt { get; private set; }
+    public IReadOnlyList<ChatMessage>? Messages { get; private set; }
+
+    /// <summary>When set, the next call throws this before yielding any text.</summary>
+    public Exception? Failure { get; set; }
+
+    public async IAsyncEnumerable<string> StreamAsync(
+        string? systemPrompt,
+        IReadOnlyList<ChatMessage> messages,
+        [EnumeratorCancellation] CancellationToken ct = default)
+    {
+        Calls++;
+        SystemPrompt = systemPrompt;
+        Messages = messages;
+
+        if (Failure is not null) throw Failure;
+
+        yield return "Hello ";
+        await Task.Yield();
+        yield return "world";
+    }
+}
 
 /// <summary>Boots the real app against a throwaway SQLite file, fixture content and a movable clock.</summary>
 public sealed class StudyHubFactory : WebApplicationFactory<Program>
@@ -15,6 +44,8 @@ public sealed class StudyHubFactory : WebApplicationFactory<Program>
 
     // 2026-01-05 is a Monday, so the plan's week 1 starts on the day the app first runs.
     public FixedTimeProvider Clock { get; } = new(new DateTimeOffset(2026, 1, 5, 9, 0, 0, TimeSpan.Zero));
+
+    public SpyLlmClient Llm { get; } = new();
 
     protected override void ConfigureWebHost(IWebHostBuilder builder)
     {
@@ -27,6 +58,8 @@ public sealed class StudyHubFactory : WebApplicationFactory<Program>
         {
             services.RemoveAll<TimeProvider>();
             services.AddSingleton<TimeProvider>(Clock);
+            services.RemoveAll<ILlmClient>();
+            services.AddSingleton<ILlmClient>(Llm);
         });
     }
 
