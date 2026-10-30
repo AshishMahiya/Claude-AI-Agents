@@ -57,3 +57,30 @@ jobs:
       - name: Adversarial scope-guard check
         working-directory: plugins/aihq/hooks
         run: node test-scope-guard.manual.mjs
+
+  study-hub:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Build and test the Study Hub API
+        working-directory: learning/study-hub/api
+        run: dotnet test StudyHub.Api.Tests/StudyHub.Api.Tests.csproj
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: learning/study-hub/web/package-lock.json
+
+      - name: Install Study Hub web dependencies
+        working-directory: learning/study-hub/web
+        run: npm ci
+
+      - name: Type-check and build the Study Hub web app
+        working-directory: learning/study-hub/web
+        run: npm run build
