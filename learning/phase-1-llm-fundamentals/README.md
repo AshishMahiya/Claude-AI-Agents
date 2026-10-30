@@ -8,7 +8,7 @@ Part of the [generative AI developer roadmap](../). Weeks 4 to 6.
 
 | Path | What it is |
 |---|---|
-| `api/LlmChat.Api/` | ASP.NET Core minimal API (.NET 8). `POST /chat` streams replies as server-sent events. |
+| `api/LlmChat.Api/` | ASP.NET Core minimal API (.NET 10). `POST /chat` streams replies as server-sent events. |
 | `api/LlmChat.Api/Llm/` | `ILlmClient` interface, a `FakeLlmClient` for offline work, and `AnthropicLlmClient` for the real API. |
 | `web/` | React + TypeScript + Vite chat page that reads the stream token by token. |
 | `scripts/first_call.py` | Calls the API directly with `httpx` and prints the raw usage numbers. |
@@ -17,7 +17,7 @@ The API depends only on `ILlmClient`. The provider is picked in configuration, s
 
 ## Prerequisites
 
-- .NET 8 SDK
+- .NET 10 SDK
 - Node.js 20 or newer
 - Python 3.11 or newer, and [`uv`](https://docs.astral.sh/uv/)
 - An Anthropic API key, optional. The fake provider works without one.
