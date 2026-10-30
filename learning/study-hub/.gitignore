@@ -1,0 +1,15 @@
+# .NET
+bin/
+obj/
+
+# Local SQLite database
+*.db
+*.db-shm
+*.db-wal
+
+# Node / Vite
+node_modules/
+dist/
+
+# Secrets: keep API keys in environment variables, never in files
+.env
