@@ -1,8 +1,7 @@
 import { useEffect, useState } from "react";
-import ReactMarkdown from "react-markdown";
 import { Link, useParams } from "react-router-dom";
 import { api, type Question, type Status } from "../api";
-import { Card, ErrorMessage, KindBadge, Loading, STATUS_LABEL, safeUrl } from "../components";
+import { Card, ErrorMessage, KindBadge, Loading, Markdown, STATUS_LABEL, safeUrl } from "../components";
 import { useAsync } from "../hooks";
 
 const STATUSES: Status[] = ["not_started", "in_progress", "done"];
@@ -53,22 +52,7 @@ export function Lesson() {
 
       <Card>
         <div className="prose">
-          <ReactMarkdown
-            components={{
-              a: ({ href, children }) => {
-                const safe = href ? safeUrl(href) : null;
-                return safe ? (
-                  <a href={safe} target="_blank" rel="noopener noreferrer">
-                    {children}
-                  </a>
-                ) : (
-                  <span>{children}</span>
-                );
-              },
-            }}
-          >
-            {lesson.bodyMarkdown}
-          </ReactMarkdown>
+          <Markdown>{lesson.bodyMarkdown}</Markdown>
         </div>
       </Card>
 
@@ -129,9 +113,10 @@ function QuestionEditor({ question }: { question: Question }) {
 
   return (
     <div className="question">
-      <p className="question-text">
-        {question.order}. {question.text}
-      </p>
+      <div className="question-head">
+        <span>{question.order}.</span>
+        <Markdown>{question.text}</Markdown>
+      </div>
       <textarea
         value={text}
         onChange={(e) => setText(e.target.value)}

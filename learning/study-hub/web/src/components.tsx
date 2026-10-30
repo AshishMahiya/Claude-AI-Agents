@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import ReactMarkdown from "react-markdown";
 import type { Kind, Status } from "./api";
 
 export const STATUS_LABEL: Record<Status, string> = {
@@ -80,6 +81,28 @@ export function Card({ title, children }: { title?: string; children: ReactNode 
       {title && <h2>{title}</h2>}
       {children}
     </section>
+  );
+}
+
+/** Renders markdown as React elements (no raw HTML) and links only to http(s) addresses. */
+export function Markdown({ children }: { children: string }) {
+  return (
+    <ReactMarkdown
+      components={{
+        a: ({ href, children: label }) => {
+          const safe = href ? safeUrl(href) : null;
+          return safe ? (
+            <a href={safe} target="_blank" rel="noopener noreferrer">
+              {label}
+            </a>
+          ) : (
+            <span>{label}</span>
+          );
+        },
+      }}
+    >
+      {children}
+    </ReactMarkdown>
   );
 }
 

@@ -1,4 +1,4 @@
-const API_URL = import.meta.env.VITE_API_URL ?? "http://localhost:5080";
+export const API_URL: string = import.meta.env.VITE_API_URL ?? "http://localhost:5080";
 
 export type Status = "not_started" | "in_progress" | "done";
 export type Kind = "topic" | "project" | "checkpoint" | "exercise";
@@ -81,8 +81,23 @@ export interface Settings {
   hoursPerWeek: number;
 }
 
+/**
+ * fetch with a readable message when the server cannot be reached. The browser reports that as a
+ * bare TypeError ("Failed to fetch"); aborts are DOMExceptions and pass through untouched.
+ */
+export async function apiFetch(path: string, init?: RequestInit): Promise<Response> {
+  try {
+    return await fetch(`${API_URL}${path}`, init);
+  } catch (err) {
+    if (err instanceof TypeError) {
+      throw new Error("Could not reach the server. Check that the API is running and try again.");
+    }
+    throw err;
+  }
+}
+
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
-  const response = await fetch(`${API_URL}${path}`, {
+  const response = await apiFetch(path, {
     headers: { "Content-Type": "application/json" },
     ...init,
   });

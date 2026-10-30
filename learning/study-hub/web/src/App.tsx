@@ -1,4 +1,5 @@
 import { NavLink, Navigate, Route, Routes } from "react-router-dom";
+import { TutorDrawer } from "./TutorDrawer";
 import { Dashboard } from "./pages/Dashboard";
 import { Lesson } from "./pages/Lesson";
 import { Roadmap } from "./pages/Roadmap";
@@ -27,6 +28,9 @@ export function App() {
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>
+
+      {/* Outside the routes, so the conversation survives navigating between pages. */}
+      <TutorDrawer />
     </div>
   );
 }
