@@ -7,6 +7,7 @@ var builder = WebApplication.CreateBuilder(args);
 
 var connectionString = builder.Configuration.GetConnectionString("StudyHub") ?? "Data Source=studyhub.db";
 builder.Services.AddDbContext<StudyHubDbContext>(options => options.UseSqlite(connectionString));
+builder.Services.AddSingleton(TimeProvider.System);
 builder.Services.AddScoped<ContentSeeder>();
 
 builder.Services.AddCors(options => options.AddDefaultPolicy(policy =>
@@ -27,12 +28,17 @@ await using (var scope = app.Services.CreateAsyncScope())
     var phasesPath = Path.GetFullPath(Path.Combine(app.Environment.ContentRootPath, relativePath));
     var result = await scope.ServiceProvider.GetRequiredService<ContentSeeder>().SeedAsync(phasesPath);
     app.Logger.LogInformation("Seeded {Phases} phases and {Lessons} lessons from {Path}", result.Phases, result.Lessons, phasesPath);
+
+    await SettingsEndpoints.EnsureAsync(db, scope.ServiceProvider.GetRequiredService<TimeProvider>());
 }
 
 app.UseCors();
 
 app.MapGet("/health", () => Results.Ok(new { status = "ok" }));
 app.MapPhaseEndpoints();
+app.MapProgressEndpoints();
+app.MapDashboardEndpoints();
+app.MapSettingsEndpoints();
 
 app.Run();
 
