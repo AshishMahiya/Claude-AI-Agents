@@ -1,0 +1,14 @@
+# .NET
+bin/
+obj/
+
+# Node / Vite
+node_modules/
+dist/
+
+# Python
+.venv/
+__pycache__/
+
+# Secrets: keep API keys in environment variables or user secrets, never in files
+.env
