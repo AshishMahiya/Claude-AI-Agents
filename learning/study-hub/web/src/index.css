@@ -1,0 +1,416 @@
+:root {
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --surface-2: #eef0f4;
+  --text: #1b1d22;
+  --muted: #666b78;
+  --border: #dfe2e8;
+  --accent: #2563eb;
+  --accent-text: #ffffff;
+  --done: #16a34a;
+  --progress: #d97706;
+  --error: #b42318;
+  --error-bg: #fdecea;
+  color-scheme: light dark;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #111318;
+    --surface: #1a1d24;
+    --surface-2: #242832;
+    --text: #e8eaef;
+    --muted: #9aa0ad;
+    --border: #2f3441;
+    --accent: #6d9bff;
+    --accent-text: #0b1020;
+    --done: #4ade80;
+    --progress: #fbbf24;
+    --error: #ff8a80;
+    --error-bg: #3a1d1b;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+}
+
+a {
+  color: var(--accent);
+}
+
+h1 {
+  margin: 0 0 8px;
+  font-size: 1.6rem;
+}
+
+h2 {
+  margin: 0 0 8px;
+  font-size: 1.05rem;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.center {
+  text-align: center;
+}
+
+.big {
+  margin: 0 0 4px;
+  font-size: 1.8rem;
+  font-weight: 600;
+}
+
+/* Layout */
+.shell {
+  min-height: 100vh;
+}
+
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+  padding: 12px 16px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.brand {
+  font-weight: 700;
+}
+
+.topbar nav {
+  display: flex;
+  gap: 4px;
+}
+
+.topbar nav a {
+  padding: 6px 12px;
+  border-radius: 8px;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.topbar nav a.active {
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+.content {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 20px 16px 64px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+/* Cards */
+.card {
+  margin: 0 0 16px;
+  padding: 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.card p {
+  margin: 0 0 8px;
+}
+
+.error {
+  margin: 12px 0;
+  padding: 12px;
+  background: var(--error-bg);
+  color: var(--error);
+  border-radius: 8px;
+}
+
+.error p {
+  margin: 0 0 8px;
+}
+
+/* Progress ring and bar */
+.ring {
+  width: 150px;
+  height: 150px;
+}
+
+.ring-track {
+  fill: none;
+  stroke: var(--surface-2);
+  stroke-width: 12;
+}
+
+.ring-value {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 12;
+  stroke-linecap: round;
+}
+
+.ring-percent {
+  fill: var(--text);
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.ring-label {
+  fill: var(--muted);
+  font-size: 11px;
+}
+
+.bar {
+  height: 8px;
+  margin: 8px 0 12px;
+  background: var(--surface-2);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  background: var(--done);
+}
+
+/* Roadmap */
+.phase summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 16px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.phase-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.phase-number {
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--accent-text);
+  font-size: 0.85rem;
+}
+
+.goal {
+  margin: 12px 0 4px;
+  color: var(--muted);
+}
+
+.lessons,
+.resources {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lessons li,
+.resources li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 0;
+  border-top: 1px solid var(--border);
+}
+
+.lessons li:first-child,
+.resources li:first-child {
+  border-top: none;
+}
+
+.dot {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid var(--muted);
+}
+
+.dot-in_progress {
+  border-color: var(--progress);
+  background: linear-gradient(90deg, var(--progress) 50%, transparent 50%);
+}
+
+.dot-done {
+  border-color: var(--done);
+  background: var(--done);
+}
+
+.badge {
+  flex: none;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--muted);
+  font-size: 0.75rem;
+  text-transform: capitalize;
+}
+
+.badge-project {
+  background: var(--accent);
+  color: var(--accent-text);
+}
+
+/* Lesson page */
+.crumbs {
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.lesson-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+.segmented {
+  display: inline-flex;
+  margin: 12px 0 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.segmented button {
+  padding: 8px 14px;
+  border: none;
+  border-right: 1px solid var(--border);
+  border-radius: 0;
+  background: var(--surface);
+  color: var(--text);
+}
+
+.segmented button:last-child {
+  border-right: none;
+}
+
+.segmented button.active {
+  background: var(--accent);
+  color: var(--accent-text);
+}
+
+.prose {
+  overflow-wrap: anywhere;
+}
+
+.prose > :first-child {
+  margin-top: 0;
+}
+
+.prose > :last-child {
+  margin-bottom: 0;
+}
+
+.question {
+  padding: 12px 0;
+  border-top: 1px solid var(--border);
+}
+
+.question:first-of-type {
+  border-top: none;
+  padding-top: 0;
+}
+
+.question-text {
+  font-weight: 600;
+}
+
+/* Forms */
+textarea,
+input,
+select {
+  font: inherit;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+}
+
+textarea {
+  width: 100%;
+  resize: vertical;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-top: 8px;
+}
+
+.row label,
+.form label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.form {
+  display: grid;
+  gap: 12px;
+  max-width: 360px;
+}
+
+.form label {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+}
+
+button {
+  font: inherit;
+  padding: 8px 14px;
+  border: none;
+  border-radius: 8px;
+  background: var(--accent);
+  color: var(--accent-text);
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+button.secondary {
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+.msg-ok {
+  color: var(--done);
+  font-size: 0.9rem;
+}
+
+.msg-error {
+  color: var(--error);
+  font-size: 0.9rem;
+}
